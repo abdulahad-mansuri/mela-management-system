@@ -1,0 +1,20 @@
+{
+  "name": "mela-erp",
+  "version": "1.0.0",
+  "description": "Mela ERP system built with Laravel 12",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "watch": "vite build --watch"
+  },
+  "dependencies": {
+    "laravel-vite-plugin": "^0.6.0",
+    "vue": "^3.2.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.0.0",
+    "vite": "^3.0.0"
+  },
+  "license": "MIT"
+}
