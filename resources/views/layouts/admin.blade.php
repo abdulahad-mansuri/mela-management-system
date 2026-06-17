@@ -47,17 +47,9 @@
             <!-- Logo Section -->
             <div class="flex h-16 shrink-0 items-center justify-between px-6 border-b border-slate-800">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-2.5">
-                    @if($logoPath = \App\Models\Setting::getValue('logo'))
-                        <div class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
-                            <img src="{{ asset('storage/' . $logoPath) }}" alt="Logo" class="h-full w-full object-contain">
-                        </div>
-                    @else
-                        <div class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-tr from-violet-600 to-indigo-500 shadow-lg shadow-indigo-500/30">
-                            <svg class="h-5 w-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
-                            </svg>
-                        </div>
-                    @endif
+                    <div class="flex h-9 w-9 items-center justify-center overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+                        <img src="{{ asset('logo.png') }}" alt="Logo" class="h-full w-full object-contain">
+                    </div>
                     <span class="text-lg font-bold tracking-tight text-white bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">{{ \App\Models\Setting::getValue('company_name', 'Mela ERP') }}</span>
                 </a>
                 
@@ -191,7 +183,7 @@
 
             <!-- Bottom Profile / Logout Quick Bar -->
             <div class="border-t border-slate-800 p-4 bg-slate-900/50">
-                <div class="flex items-center gap-3">
+                <div class="flex items-center gap-3 mb-2.5">
                     <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-800 font-semibold text-indigo-400">
                         {{ strtoupper(substr(Auth::user()->name, 0, 2)) }}
                     </div>
@@ -199,6 +191,13 @@
                         <p class="truncate text-sm font-medium text-white">{{ Auth::user()->name }}</p>
                         <p class="truncate text-xs text-slate-500">{{ Auth::user()->email }}</p>
                     </div>
+                </div>
+                <div class="pt-2.5 border-t border-slate-800/40 text-center">
+                    <a href="https://abdulahad-mansuri.github.io/abdulahad-portfolio/" 
+                       target="_blank" 
+                       class="text-[10px] font-semibold text-slate-500 hover:text-indigo-400 transition-colors duration-200">
+                        Developed by <span class="text-slate-400">Abdulahad Mansuri</span>
+                    </a>
                 </div>
             </div>
         </aside>
