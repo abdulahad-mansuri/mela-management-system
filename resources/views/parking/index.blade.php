@@ -33,7 +33,7 @@
 
             <div>
                 <select name="status" 
-                        class="w-full rounded-xl border border-slate-700 bg-slate-955 px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                        class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2 text-sm text-white focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
                     <option value="">All Statuses</option>
                     <option value="parked" {{ request('status') === 'parked' ? 'selected' : '' }}>Currently Parked</option>
                     <option value="exited" {{ request('status') === 'exited' ? 'selected' : '' }}>Checked Out (Exited)</option>

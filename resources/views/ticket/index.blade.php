@@ -33,7 +33,7 @@
 
             <div>
                 <select name="mela_id" 
-                        class="w-full rounded-xl border border-slate-700 bg-slate-955 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
+                        class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-2.5 text-sm text-white focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500">
                     <option value="">All Melas</option>
                     @foreach($melas as $mela)
                         <option value="{{ $mela->id }}" {{ request('mela_id') == $mela->id ? 'selected' : '' }}>

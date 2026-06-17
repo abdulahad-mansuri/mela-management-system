@@ -67,6 +67,33 @@
                 @enderror
             </div>
 
+            <!-- UPI QR & Admin Notification Mobile -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                    <label for="admin_upi_id" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Merchant UPI ID (For Ticket QR)</label>
+                    <input type="text" 
+                           name="admin_upi_id" 
+                           id="admin_upi_id" 
+                           value="{{ old('admin_upi_id', $settings['admin_upi_id']) }}"
+                           class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white focus:border-indigo-500 focus:outline-none">
+                    @error('admin_upi_id')
+                        <p class="text-xs text-rose-400 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="admin_mobile_number" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Admin SMS Alert Mobile</label>
+                    <input type="text" 
+                           name="admin_mobile_number" 
+                           id="admin_mobile_number" 
+                           value="{{ old('admin_mobile_number', $settings['admin_mobile_number']) }}"
+                           class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white focus:border-indigo-500 focus:outline-none">
+                    @error('admin_mobile_number')
+                        <p class="text-xs text-rose-400 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
             <!-- Logo Upload & Theme -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div class="space-y-1.5">

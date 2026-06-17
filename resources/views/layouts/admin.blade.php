@@ -6,6 +6,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
 
     <title>{{ config('app.name', 'Mela ERP') }} - Admin Panel</title>
+    <link rel="icon" type="image/png" href="{{ asset('logo.png') }}">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -22,6 +23,10 @@
     <style>
         body {
             font-family: 'Outfit', sans-serif;
+        }
+        select option {
+            background-color: #0f172a !important; /* bg-slate-900 */
+            color: #f8fafc !important; /* text-slate-100 */
         }
     </style>
 </head>
@@ -168,6 +173,32 @@
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
                     </svg>
                     <span>User Management</span>
+                </a>
+
+                <!-- Banners Slider Link -->
+                <a href="{{ route('banners.index') }}" 
+                   class="flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 {{ request()->routeIs('banners.*') ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20' : 'text-slate-400 hover:bg-slate-800/50 hover:text-white border border-transparent' }}">
+                    <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span>Banners (Sliders)</span>
+                </a>
+
+                <!-- Payment Verifications Link -->
+                @php
+                    $pendingVerificationsCount = \App\Models\Booking::where('status', 'pending')->count();
+                @endphp
+                <a href="{{ route('bookings.index') }}" 
+                   class="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium transition-all duration-200 {{ request()->routeIs('bookings.*') ? 'bg-indigo-600/10 text-indigo-400 border border-indigo-500/20' : 'text-slate-400 hover:bg-slate-800/50 hover:text-white border border-transparent' }}">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-receipt h-4 w-4 flex items-center justify-center"></i>
+                        <span>Payment Verifications</span>
+                    </div>
+                    @if($pendingVerificationsCount > 0)
+                        <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                            {{ $pendingVerificationsCount }}
+                        </span>
+                    @endif
                 </a>
 
                 <!-- Settings Link -->

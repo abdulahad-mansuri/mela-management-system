@@ -15,6 +15,8 @@ class SettingController extends Controller
             'contact_number' => Setting::getValue('contact_number', '+91 98765 43210'),
             'currency' => Setting::getValue('currency', 'INR'),
             'theme' => Setting::getValue('theme', 'dark'),
+            'admin_upi_id' => Setting::getValue('admin_upi_id', 'melafest@upi'),
+            'admin_mobile_number' => Setting::getValue('admin_mobile_number', '9876543210'),
         ];
 
         return view('setting.index', compact('settings'));
@@ -28,6 +30,8 @@ class SettingController extends Controller
             'contact_number' => 'nullable|string|max:255',
             'currency' => 'required|string|max:10',
             'theme' => 'required|string|in:light,dark',
+            'admin_upi_id' => 'required|string|max:255',
+            'admin_mobile_number' => 'required|string|max:20',
         ]);
 
         foreach ($validated as $key => $value) {
