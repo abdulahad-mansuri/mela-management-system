@@ -72,6 +72,14 @@ class FrontendController extends Controller
         ]);
 
         $mela = Mela::findOrFail($validated['mela_id']);
+
+        if ($validated['date'] < $mela->start_date || $validated['date'] > $mela->end_date) {
+            return response()->json([
+                'success' => false,
+                'message' => "The selected booking date is outside the active range of this carnival ({$mela->start_date} to {$mela->end_date})."
+            ], 422);
+        }
+
         $basePrice = (float) Setting::getValue('ticket_base_price', '50');
         $visitorCount = isset($validated['visitor_count']) ? (int)$validated['visitor_count'] : 1;
         $totalPaid = $basePrice * $visitorCount;
@@ -106,6 +114,8 @@ class FrontendController extends Controller
             'transaction_id' => $validated['transaction_id'],
             'payment_screenshot' => $screenshotPath,
             'status' => 'pending',
+            'payment_status' => 'pending',
+            'booking_status' => 'pending',
             'ride_ids' => $validated['ride_ids'] ?? [],
         ]);
 
@@ -129,19 +139,36 @@ class FrontendController extends Controller
     public function trackBooking(Request $request)
     {
         $validated = $request->validate([
-            'booking_id' => 'required|string|max:255',
-            'mobile' => 'required|string|max:20',
+            'query' => 'required|string|max:255',
         ]);
 
+        $searchVal = trim($validated['query']);
+        $cleanSearchVal = preg_replace('/[^A-Za-z0-9\-]/', '', $searchVal);
+        $digitsOnly = preg_replace('/\D/', '', $searchVal);
+
         $booking = \App\Models\Booking::with('mela')
-            ->where('booking_id', $validated['booking_id'])
-            ->where('mobile', $validated['mobile'])
+            ->where(function($q) use ($searchVal, $cleanSearchVal, $digitsOnly) {
+                $q->whereRaw('LOWER(booking_id) = ?', [strtolower($searchVal)])
+                  ->orWhereRaw('LOWER(booking_id) = ?', [strtolower($cleanSearchVal)])
+                  ->orWhereRaw('LOWER(ticket_number) = ?', [strtolower($searchVal)])
+                  ->orWhereRaw('LOWER(ticket_number) = ?', [strtolower($cleanSearchVal)])
+                  ->orWhere('mobile', $searchVal);
+                
+                if (!empty($digitsOnly)) {
+                    $q->orWhere('mobile', 'like', '%' . $digitsOnly . '%');
+                    
+                    if (strlen($digitsOnly) >= 8) {
+                        $last8 = substr($digitsOnly, -8);
+                        $q->orWhere('mobile', 'like', '%' . $last8);
+                    }
+                }
+            })
             ->first();
 
         if (!$booking) {
             return response()->json([
                 'success' => false,
-                'message' => 'No booking record found for the provided Booking ID and Mobile number.'
+                'message' => 'No booking record found for the provided Booking ID, Mobile, or Ticket number.'
             ]);
         }
 
@@ -169,7 +196,58 @@ class FrontendController extends Controller
                 'rides' => $rides,
                 'total_price' => $booking->total_amount,
                 'transaction_id' => $booking->transaction_id,
+                'rejection_reason' => $booking->rejection_reason,
             ]
         ]);
     }
+
+    /**
+     * Display the Carnivals Explorer page.
+     */
+    public function carnivals()
+    {
+        $activeMelas = Mela::where('status', true)->with(['chakdoles', 'shops'])->get();
+        $upcomingMelas = Mela::where('status', false)->get();
+        return view('frontend.carnivals', compact('activeMelas', 'upcomingMelas'));
+    }
+
+    /**
+     * Display the Booking page.
+     */
+    public function booking()
+    {
+        $activeMelas = Mela::where('status', true)->with(['chakdoles', 'shops'])->get();
+        $ticketBasePrice = (float) Setting::getValue('ticket_base_price', '50');
+        $adminUpiId = Setting::getValue('admin_upi_id', 'melafest@upi');
+        return view('frontend.booking', compact('activeMelas', 'ticketBasePrice', 'adminUpiId'));
+    }
+
+    /**
+     * Display the Attractions/Rides status catalog.
+     */
+    public function rides()
+    {
+        $activeMelas = Mela::where('status', true)->with(['chakdoles'])->get();
+        $allRides = Chakdole::where('status', true)->get();
+        return view('frontend.rides', compact('activeMelas', 'allRides'));
+    }
+
+    /**
+     * Display the Smart Parking Estimator page.
+     */
+    public function parking()
+    {
+        $parkingBikePrice = (float) Setting::getValue('parking_bike_price', '20');
+        $parkingCarPrice = (float) Setting::getValue('parking_car_price', '50');
+        return view('frontend.parking', compact('parkingBikePrice', 'parkingCarPrice'));
+    }
+
+    /**
+     * Display the Live Analytics page.
+     */
+    public function analytics()
+    {
+        return view('frontend.analytics');
+    }
 }
+

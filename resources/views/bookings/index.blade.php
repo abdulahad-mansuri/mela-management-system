@@ -3,7 +3,7 @@
 @section('header_title', 'Payment Verification Module')
 
 @section('content')
-<div class="space-y-6" x-data="{ screenshotModal: false, activeScreenshot: '' }">
+<div class="space-y-6" x-data="{ screenshotModal: false, activeScreenshot: '', rejectModal: false, rejectActionUrl: '' }">
 
     <!-- Header Actions -->
     <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
@@ -102,6 +102,11 @@
                                         <span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>
                                         Rejected
                                     </span>
+                                    @if($booking->rejection_reason)
+                                        <div class="text-[10px] text-slate-400 mt-1 max-w-[155px] truncate" title="{{ $booking->rejection_reason }}">
+                                            Reason: {{ $booking->rejection_reason }}
+                                        </div>
+                                    @endif
                                 @endif
                             </td>
                             
@@ -119,16 +124,13 @@
                                             </button>
                                         </form>
 
-                                        <!-- Reject Form -->
-                                        <form action="{{ route('bookings.reject', $booking->id) }}" method="POST" class="inline-block"
-                                              onsubmit="return confirm('Are you sure you want to reject this payment request?');">
-                                            @csrf
-                                            <button type="submit" 
-                                                    class="inline-flex items-center gap-1 rounded-lg bg-rose-600 hover:bg-rose-500 px-2.5 py-1.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5">
-                                                <i class="fa-solid fa-xmark"></i>
-                                                <span>Reject</span>
-                                            </button>
-                                        </form>
+                                        <!-- Reject Button Trigger -->
+                                        <button type="button" 
+                                                @click="rejectActionUrl = '{{ route('bookings.reject', $booking->id) }}'; rejectModal = true"
+                                                class="inline-flex items-center gap-1 rounded-lg bg-rose-600 hover:bg-rose-500 px-2.5 py-1.5 text-xs font-bold text-white transition-all hover:-translate-y-0.5">
+                                            <i class="fa-solid fa-xmark"></i>
+                                            <span>Reject</span>
+                                        </button>
                                     @else
                                         <!-- Delete Record -->
                                         <form action="{{ route('bookings.destroy', $booking->id) }}" 
@@ -186,6 +188,46 @@
             <div class="mt-4 text-right">
                 <button @click="screenshotModal = false" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl transition-colors">Close</button>
             </div>
+        </div>
+    </div>
+
+    <!-- Rejection Modal -->
+    <div x-show="rejectModal" 
+         class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm"
+         x-transition:enter="transition ease-out duration-200"
+         x-transition:enter-start="opacity-0 scale-95"
+         x-transition:enter-end="opacity-100 scale-100"
+         x-transition:leave="transition ease-in duration-150"
+         x-transition:leave-start="opacity-100 scale-100"
+         x-transition:leave-end="opacity-0 scale-95"
+         x-cloak>
+        <div class="relative max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden shadow-2xl p-6" @click.away="rejectModal = false">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between pb-3 border-b border-slate-800 mb-4">
+                <h3 class="text-sm font-bold text-white uppercase tracking-wider text-rose-400">Reject Booking Verification</h3>
+                <button @click="rejectModal = false" class="text-slate-400 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            
+            <form :action="rejectActionUrl" method="POST" class="space-y-4">
+                @csrf
+                <div class="space-y-1.5">
+                    <label for="rejection_reason" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Rejection Reason</label>
+                    <textarea name="rejection_reason" 
+                              id="rejection_reason" 
+                              rows="3"
+                              required
+                              placeholder="e.g. Transaction UTR does not exist, payment amount mismatch, or blurry screenshot..."
+                              class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-500 shadow-sm transition-all focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"></textarea>
+                </div>
+                
+                <!-- Modal Footer -->
+                <div class="flex justify-end gap-3 pt-3 border-t border-slate-800">
+                    <button type="button" @click="rejectModal = false" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold rounded-xl transition-colors">Cancel</button>
+                    <button type="submit" class="px-4 py-2 bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold rounded-xl transition-colors">Confirm Rejection</button>
+                </div>
+            </form>
         </div>
     </div>
 

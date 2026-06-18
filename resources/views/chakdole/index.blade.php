@@ -75,8 +75,24 @@
                     @forelse($chakdoles as $ride)
                         <tr class="hover:bg-slate-800/20 transition-all">
                             <td class="px-6 py-4">
-                                <div class="font-medium text-white">{{ $ride->ride_name }}</div>
-                                <div class="text-xs text-slate-500">Type: {{ $ride->ride_type }} | Seats: {{ $ride->total_seats }}</div>
+                                <div class="flex items-center gap-3">
+                                    <div class="h-10 w-16 shrink-0 overflow-hidden rounded-lg border border-slate-800 bg-slate-950">
+                                        @if($ride->image)
+                                            <img src="{{ asset($ride->image) }}" class="h-full w-full object-cover">
+                                        @else
+                                            <div class="flex h-full w-full items-center justify-center text-[10px] text-slate-650 font-bold bg-slate-900">NO IMG</div>
+                                        @endif
+                                    </div>
+                                    <div>
+                                        <div class="font-medium text-white">{{ $ride->ride_name }}</div>
+                                        <div class="text-[11px] text-slate-450">
+                                            Type: {{ $ride->ride_type }} | Category: {{ $ride->category ?? 'N/A' }}
+                                        </div>
+                                        <div class="text-[11px] text-slate-450">
+                                            Wait: {{ $ride->waiting_time ?? 'N/A' }} | Seats: {{ $ride->total_seats }}
+                                        </div>
+                                    </div>
+                                </div>
                             </td>
                             <td class="px-6 py-4">
                                 <div class="text-slate-200">{{ $ride->owner_name }}</div>

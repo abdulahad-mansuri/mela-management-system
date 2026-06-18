@@ -112,6 +112,8 @@ class BookingController extends Controller
         // 5. Update Booking Status
         $booking->update([
             'status' => 'approved',
+            'booking_status' => 'approved',
+            'payment_status' => 'paid',
             'ticket_number' => $entryTicketNumber
         ]);
 
@@ -125,20 +127,27 @@ class BookingController extends Controller
     /**
      * Reject the payment.
      */
-    public function reject(Booking $booking)
+    public function reject(Request $request, Booking $booking)
     {
         if ($booking->status !== 'pending') {
             return redirect()->route('bookings.index', ['status' => $booking->status])
                 ->with('error', 'Booking has already been processed.');
         }
 
+        $validated = $request->validate([
+            'rejection_reason' => 'required|string|max:1000',
+        ]);
+
         // Update Booking Status to rejected
         $booking->update([
-            'status' => 'rejected'
+            'status' => 'rejected',
+            'booking_status' => 'rejected',
+            'payment_status' => 'rejected',
+            'rejection_reason' => $validated['rejection_reason']
         ]);
 
         // Trigger SMS notification to user (mock log)
-        Log::info("SMS SENT TO VISITOR ({$booking->mobile}): Your payment of ₹{$booking->total_amount} for Booking ID {$booking->booking_id} failed verification. Please contact support.");
+        Log::info("SMS SENT TO VISITOR ({$booking->mobile}): Your payment of ₹{$booking->total_amount} for Booking ID {$booking->booking_id} failed verification. Reason: {$validated['rejection_reason']}. Please contact support.");
 
         return redirect()->route('bookings.index', ['status' => 'pending'])
             ->with('success', 'Booking rejected successfully.');

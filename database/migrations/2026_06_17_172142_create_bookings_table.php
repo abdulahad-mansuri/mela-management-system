@@ -21,6 +21,9 @@ return new class extends Migration
             $table->string('transaction_id');
             $table->string('payment_screenshot')->nullable();
             $table->string('status')->default('pending'); // pending, approved, rejected
+            $table->string('payment_status')->default('pending'); // pending, paid, rejected
+            $table->string('booking_status')->default('pending'); // pending, approved, rejected
+            $table->string('rejection_reason')->nullable();
             $table->text('ride_ids')->nullable(); // JSON array of ride IDs
             $table->string('ticket_number')->nullable(); // links to generated entry ticket number
             $table->timestamps();

@@ -17,6 +17,9 @@ class Booking extends Model
         'transaction_id',
         'payment_screenshot',
         'status',
+        'payment_status',
+        'booking_status',
+        'rejection_reason',
         'ride_ids',
         'ticket_number',
     ];

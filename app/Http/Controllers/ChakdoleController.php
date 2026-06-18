@@ -51,7 +51,17 @@ class ChakdoleController extends Controller
             'removal_date' => 'nullable|date|after_or_equal:setup_date',
             'mela_id' => 'required|exists:melas,id',
             'status' => 'required|boolean',
+            'category' => 'nullable|string|max:255',
+            'waiting_time' => 'nullable|string|max:255',
+            'description' => 'nullable|string|max:2000',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:4096',
         ]);
+
+        if ($request->hasFile('image')) {
+            $imageName = time() . '_' . uniqid() . '.' . $request->image->extension();
+            $request->image->move(public_path('uploads'), $imageName);
+            $validated['image'] = 'uploads/' . $imageName;
+        }
 
         Chakdole::create($validated);
 
@@ -79,7 +89,23 @@ class ChakdoleController extends Controller
             'removal_date' => 'nullable|date|after_or_equal:setup_date',
             'mela_id' => 'required|exists:melas,id',
             'status' => 'required|boolean',
+            'category' => 'nullable|string|max:255',
+            'waiting_time' => 'nullable|string|max:255',
+            'description' => 'nullable|string|max:2000',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:4096',
         ]);
+
+        if ($request->hasFile('image')) {
+            // Delete old image if exists
+            if ($chakdole->image && \Illuminate\Support\Facades\File::exists(public_path($chakdole->image))) {
+                \Illuminate\Support\Facades\File::delete(public_path($chakdole->image));
+            }
+            $imageName = time() . '_' . uniqid() . '.' . $request->image->extension();
+            $request->image->move(public_path('uploads'), $imageName);
+            $validated['image'] = 'uploads/' . $imageName;
+        } else {
+            $validated['image'] = $chakdole->image;
+        }
 
         $chakdole->update($validated);
 
@@ -88,6 +114,9 @@ class ChakdoleController extends Controller
 
     public function destroy(Chakdole $chakdole)
     {
+        if ($chakdole->image && \Illuminate\Support\Facades\File::exists(public_path($chakdole->image))) {
+            \Illuminate\Support\Facades\File::delete(public_path($chakdole->image));
+        }
         $chakdole->delete();
         return redirect()->route('chakdoles.index')->with('success', 'Chakdole ride deleted successfully.');
     }

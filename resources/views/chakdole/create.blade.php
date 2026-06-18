@@ -22,7 +22,7 @@
 
     <!-- Form Card -->
     <div class="rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-xl">
-        <form action="{{ route('chakdoles.store') }}" method="POST" class="space-y-5">
+        <form action="{{ route('chakdoles.store') }}" method="POST" enctype="multipart/form-data" class="space-y-5">
             @csrf
 
             <!-- Ride & Owner Name -->
@@ -36,7 +36,7 @@
                            placeholder="e.g. Giant Wheel"
                            class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-650 shadow-sm transition-all focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 @error('ride_name') border-rose-500 @enderror">
                     @error('ride_name')
-                        <p class="text-xs text-rose-400 mt-1">{{ $message }}</p>
+                         <p class="text-xs text-rose-400 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
 
@@ -49,6 +49,35 @@
                            placeholder="e.g. David Miller"
                            class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-650 shadow-sm transition-all focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 @error('owner_name') border-rose-500 @enderror">
                     @error('owner_name')
+                        <p class="text-xs text-rose-400 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+            </div>
+
+            <!-- Ride Category & Waiting Time -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="space-y-1.5">
+                    <label for="category" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Ride Category</label>
+                    <input type="text" 
+                           name="category" 
+                           id="category" 
+                           value="{{ old('category') }}"
+                           placeholder="e.g. Extreme Thrill, Family, Kids"
+                           class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-650 shadow-sm transition-all focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 @error('category') border-rose-500 @enderror">
+                    @error('category')
+                        <p class="text-xs text-rose-400 mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="waiting_time" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Waiting Time</label>
+                    <input type="text" 
+                           name="waiting_time" 
+                           id="waiting_time" 
+                           value="{{ old('waiting_time') }}"
+                           placeholder="e.g. 15 Min, 5-10 Min"
+                           class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-650 shadow-sm transition-all focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 @error('waiting_time') border-rose-500 @enderror">
+                    @error('waiting_time')
                         <p class="text-xs text-rose-400 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
@@ -202,6 +231,40 @@
                         <p class="text-xs text-rose-400 mt-1">{{ $message }}</p>
                     @enderror
                 </div>
+            </div>
+
+            <!-- Description -->
+            <div class="space-y-1.5">
+                <label for="description" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Description</label>
+                <textarea name="description" 
+                          id="description" 
+                          rows="3"
+                          placeholder="Provide a brief description of the amusement ride, attractions, and safety instructions..."
+                          class="w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-white placeholder-slate-650 shadow-sm transition-all focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500 @error('description') border-rose-500 @enderror">{{ old('description') }}</textarea>
+                @error('description')
+                    <p class="text-xs text-rose-400 mt-1">{{ $message }}</p>
+                @enderror
+            </div>
+
+            <!-- Ride Image Upload -->
+            <div class="space-y-1.5">
+                <label for="image" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Ride Image</label>
+                <div class="relative group rounded-xl border border-dashed border-slate-700 bg-slate-950 p-4 transition-all hover:border-indigo-500/50 flex flex-col items-center justify-center text-center">
+                    <input type="file" 
+                           name="image" 
+                           id="image" 
+                           class="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10">
+                    <div class="space-y-1">
+                        <svg class="mx-auto h-8 w-8 text-slate-500 group-hover:text-indigo-400 transition-colors" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                        </svg>
+                        <p class="text-xs font-semibold text-slate-300">Upload Ride Image</p>
+                        <p class="text-[10px] text-slate-500">PNG, JPG, JPEG up to 4MB</p>
+                    </div>
+                </div>
+                @error('image')
+                    <p class="text-xs text-rose-400 mt-1">{{ $message }}</p>
+                @enderror
             </div>
 
             <!-- Submit Button -->

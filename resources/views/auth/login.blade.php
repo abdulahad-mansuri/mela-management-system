@@ -254,12 +254,7 @@
 
             <!-- Password -->
             <div class="custom-form-group">
-                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px;">
-                    <label for="password" class="custom-label" style="margin-bottom: 0;">Password</label>
-                    @if (Route::has('password.request'))
-                        <a href="{{ route('password.request') }}" class="custom-link">Forgot password?</a>
-                    @endif
-                </div>
+                <label for="password" class="custom-label">Password</label>
                 <div class="custom-input-wrapper">
                     <span class="custom-input-icon">
                         <i class="fa-solid fa-key"></i>

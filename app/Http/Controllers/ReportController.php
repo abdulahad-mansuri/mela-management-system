@@ -126,14 +126,14 @@ class ReportController extends Controller
                 fputcsv($file, ['Detailed Incomes']);
                 fputcsv($file, ['Date', 'Title', 'Source', 'Amount']);
                 foreach ($data['incomes'] as $row) {
-                    fputcsv($file, [$row->income_date, $row->title, $row->source, $row->amount]);
+                    fputcsv($file, [" " . date('d-M-Y', strtotime($row->income_date)), $row->title, $row->source, $row->amount]);
                 }
                 fputcsv($file, []);
 
                 fputcsv($file, ['Detailed Expenses']);
                 fputcsv($file, ['Date', 'Title', 'Category', 'Amount']);
                 foreach ($data['expenses'] as $row) {
-                    fputcsv($file, [$row->expense_date, $row->title, $row->category, $row->amount]);
+                    fputcsv($file, [" " . date('d-M-Y', strtotime($row->expense_date)), $row->title, $row->category, $row->amount]);
                 }
 
             } elseif ($type === 'expense') {
@@ -142,7 +142,7 @@ class ReportController extends Controller
                 fputcsv($file, []);
                 fputcsv($file, ['Date', 'Title', 'Category', 'Mela', 'Amount', 'Description']);
                 foreach ($data as $row) {
-                    fputcsv($file, [$row->expense_date, $row->title, $row->category, $row->mela->mela_name ?? 'N/A', $row->amount, $row->description]);
+                    fputcsv($file, [" " . date('d-M-Y', strtotime($row->expense_date)), $row->title, $row->category, $row->mela->mela_name ?? 'N/A', $row->amount, $row->description]);
                 }
 
             } elseif ($type === 'income') {
@@ -151,7 +151,7 @@ class ReportController extends Controller
                 fputcsv($file, []);
                 fputcsv($file, ['Date', 'Title', 'Source', 'Mela', 'Amount', 'Description']);
                 foreach ($data as $row) {
-                    fputcsv($file, [$row->income_date, $row->title, $row->source, $row->mela->mela_name ?? 'N/A', $row->amount, $row->description]);
+                    fputcsv($file, [" " . date('d-M-Y', strtotime($row->income_date)), $row->title, $row->source, $row->mela->mela_name ?? 'N/A', $row->amount, $row->description]);
                 }
 
             } elseif ($type === 'shop') {
@@ -178,7 +178,7 @@ class ReportController extends Controller
                 fputcsv($file, []);
                 fputcsv($file, ['Name', 'Mobile', 'Designation', 'Salary', 'Joining Date', 'Status']);
                 foreach ($data as $row) {
-                    fputcsv($file, [$row->name, $row->mobile, $row->designation, $row->salary, $row->joining_date, $row->status ? 'Active' : 'Inactive']);
+                    fputcsv($file, [$row->name, $row->mobile, $row->designation, $row->salary, " " . date('d-M-Y', strtotime($row->joining_date)), $row->status ? 'Active' : 'Inactive']);
                 }
 
             } elseif ($type === 'parking') {
@@ -187,7 +187,9 @@ class ReportController extends Controller
                 fputcsv($file, []);
                 fputcsv($file, ['Vehicle Number', 'Vehicle Type', 'Entry Time', 'Exit Time', 'Fee Collected']);
                 foreach ($data as $row) {
-                    fputcsv($file, [$row->vehicle_number, $row->vehicle_type, $row->entry_time, $row->exit_time ?? 'Parked', $row->fee]);
+                    $entryFormatted = " " . date('d-M-Y H:i', strtotime($row->entry_time));
+                    $exitFormatted = $row->exit_time ? " " . date('d-M-Y H:i', strtotime($row->exit_time)) : 'Parked';
+                    fputcsv($file, [$row->vehicle_number, $row->vehicle_type, $entryFormatted, $exitFormatted, $row->fee]);
                 }
             }
 

@@ -171,6 +171,71 @@
 
     </div>
 
+    <!-- Ticketing & Online Bookings Section -->
+    <div class="space-y-4">
+        <h3 class="text-lg font-bold text-white flex items-center gap-2">
+            <i class="fa-solid fa-receipt text-indigo-400"></i>
+            <span>Online Bookings & Payment Verifications</span>
+        </h3>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            <!-- Total Bookings -->
+            <div class="group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-slate-700">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Bookings</p>
+                        <h3 class="mt-2 text-2xl font-bold text-white group-hover:text-indigo-400 transition-colors">{{ $totalBookings }}</h3>
+                    </div>
+                    <div class="rounded-xl bg-indigo-500/10 p-2.5 text-indigo-400">
+                        <i class="fa-solid fa-receipt h-5 w-5 flex items-center justify-center"></i>
+                    </div>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-indigo-500 to-blue-600"></div>
+            </div>
+
+            <!-- Pending Payments -->
+            <div class="group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-slate-700">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Pending Payments</p>
+                        <h3 class="mt-2 text-2xl font-bold text-indigo-400 group-hover:text-indigo-400 transition-colors">{{ $pendingBookings }}</h3>
+                    </div>
+                    <div class="rounded-xl bg-indigo-500/10 p-2.5 text-indigo-400">
+                        <i class="fa-solid fa-circle-notch animate-spin h-5 w-5 flex items-center justify-center"></i>
+                    </div>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-indigo-500 to-purple-600"></div>
+            </div>
+
+            <!-- Approved Payments -->
+            <div class="group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-slate-700">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Approved Payments</p>
+                        <h3 class="mt-2 text-2xl font-bold text-emerald-400 group-hover:text-emerald-400 transition-colors">{{ $approvedBookings }}</h3>
+                    </div>
+                    <div class="rounded-xl bg-emerald-500/10 p-2.5 text-emerald-400">
+                        <i class="fa-solid fa-circle-check h-5 w-5 flex items-center justify-center"></i>
+                    </div>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-emerald-500 to-teal-600"></div>
+            </div>
+
+            <!-- Rejected Payments -->
+            <div class="group relative overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 p-5 shadow-xl transition-all duration-300 hover:-translate-y-1 hover:border-slate-700">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400">Rejected Payments</p>
+                        <h3 class="mt-2 text-2xl font-bold text-rose-400 group-hover:text-rose-400 transition-colors">{{ $rejectedBookings }}</h3>
+                    </div>
+                    <div class="rounded-xl bg-rose-500/10 p-2.5 text-rose-400">
+                        <i class="fa-solid fa-circle-xmark h-5 w-5 flex items-center justify-center"></i>
+                    </div>
+                </div>
+                <div class="absolute inset-x-0 bottom-0 h-1 bg-gradient-to-r from-rose-500 to-red-600"></div>
+            </div>
+        </div>
+    </div>
+
     <!-- 4 Charts Grid -->
     <div class="grid gap-6 md:grid-cols-2">
         

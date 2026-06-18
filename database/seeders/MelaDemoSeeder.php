@@ -345,6 +345,8 @@ class MelaDemoSeeder extends Seeder
                 'transaction_id' => 'UTR998877665',
                 'payment_screenshot' => 'mela_hero_banner.png', // reusing existing asset as preview
                 'status' => 'pending',
+                'payment_status' => 'pending',
+                'booking_status' => 'pending',
                 'ride_ids' => [1, 2], // Sky-High Giant Wheel, Dragon Coaster Express
             ]
         );
@@ -360,6 +362,8 @@ class MelaDemoSeeder extends Seeder
                 'transaction_id' => 'UTR112233445',
                 'payment_screenshot' => 'dragon_coaster.png',
                 'status' => 'approved',
+                'payment_status' => 'paid',
+                'booking_status' => 'approved',
                 'ride_ids' => [],
                 'ticket_number' => 'TKT-ENT-' . date('Ymd') . '-ABCDE',
             ]
@@ -376,6 +380,9 @@ class MelaDemoSeeder extends Seeder
                 'transaction_id' => 'UTR556677889',
                 'payment_screenshot' => 'shop_stall.png',
                 'status' => 'rejected',
+                'payment_status' => 'rejected',
+                'booking_status' => 'rejected',
+                'rejection_reason' => 'Screenshot does not match UTR reference details.',
                 'ride_ids' => [4], // Pune Colossal Wheel
             ]
         );

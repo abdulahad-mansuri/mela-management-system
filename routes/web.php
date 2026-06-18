@@ -24,16 +24,20 @@ Route::get('/debug-paths', function() {
         'base_path' => base_path(),
         'public_path_uploads' => public_path('uploads'),
         'open_basedir' => ini_get('open_basedir'),
+        'melas' => \Illuminate\Support\Facades\DB::table('melas')->get(),
     ];
 });
 
-Route::get('/debug-banners', function() {
-    return \App\Models\Banner::all();
-});
+
 
 
 
 Route::get('/', [FrontendController::class, 'index'])->name('home');
+Route::get('/carnivals', [FrontendController::class, 'carnivals'])->name('public.carnivals');
+Route::get('/booking', [FrontendController::class, 'booking'])->name('public.booking');
+Route::get('/rides', [FrontendController::class, 'rides'])->name('public.rides');
+Route::get('/parking', [FrontendController::class, 'parking'])->name('public.parking');
+Route::get('/analytics', [FrontendController::class, 'analytics'])->name('public.analytics');
 Route::post('/book-ticket', [FrontendController::class, 'bookTicket'])->name('public.book-ticket');
 Route::get('/track-booking', [FrontendController::class, 'trackBooking'])->name('public.track-booking');
 
@@ -59,6 +63,12 @@ Route::middleware(['auth'])->group(function () {
         $totalExpenses = \App\Models\Expense::sum('amount');
         $totalIncome = \App\Models\Income::sum('amount');
         $totalProfit = $totalIncome - $totalExpenses;
+
+        // Booking stats
+        $totalBookings = \App\Models\Booking::count();
+        $pendingBookings = \App\Models\Booking::where('status', 'pending')->count();
+        $approvedBookings = \App\Models\Booking::where('status', 'approved')->count();
+        $rejectedBookings = \App\Models\Booking::where('status', 'rejected')->count();
         
         // Recents
         $recentMelas = \App\Models\Mela::orderBy('id', 'desc')->take(5)->get();
@@ -126,6 +136,10 @@ Route::middleware(['auth'])->group(function () {
             'totalExpenses',
             'totalIncome',
             'totalProfit',
+            'totalBookings',
+            'pendingBookings',
+            'approvedBookings',
+            'rejectedBookings',
             'recentMelas',
             'recentExpenses',
             'recentIncomes',
